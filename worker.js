@@ -293,8 +293,10 @@ async function engineScheduled(env) {
         if (cur.changed) { it.lastHash = cur.hash; changed = true; await sendMessage(chatId, `🔔 Changed: ${cur.text}`, env); }
       } else if (it.kind === "reminder") {
         const due = new Date(it.due).getTime();
-        if (!isNaN(due) && due - Date.now() <= window && due - Date.now() >= 0) {
+        if (!isNaN(due) && !it.reminded && due - Date.now() <= window) {
           await sendMessage(chatId, `⏰ Reminder: ${it.name} is due ${it.due}.`, env);
+          it.reminded = true;
+          changed = true;
         }
       } else {
         const last = it.lastValue;
